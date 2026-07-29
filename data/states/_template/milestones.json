@@ -1,0 +1,20 @@
+[
+  {
+    "id": "xx_example_milestone",
+    "title": "REPLACE: short title of the time-sensitive action",
+    "scope": "state",
+    "state": "XX",
+    "applies_when": {
+      "age_months_min": 0,
+      "age_months_max": 36,
+      "diagnosis_status": "any"
+    },
+    "action": "REPLACE: plain-language instruction of exactly what the parent should do",
+    "deadline_note": "REPLACE or delete: specific deadline or why timing matters",
+    "urgency": "high",
+    "related_resource_ids": ["xx_example_resource"],
+    "source_url": "https://example.gov/REPLACE",
+    "source_name": "REPLACE: publishing agency/org name",
+    "last_verified": "YYYY-MM-DD"
+  }
+]

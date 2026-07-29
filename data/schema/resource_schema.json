@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Resource",
+  "description": "A single vetted support resource (program, org, or benefit) for autistic individuals or their families.",
+  "type": "object",
+  "required": ["id", "name", "scope", "category", "summary", "url", "source_name", "last_verified"],
+  "properties": {
+    "id": {"type": "string", "description": "Unique slug, e.g. 'tx_eci'"},
+    "name": {"type": "string"},
+    "scope": {"type": "string", "enum": ["national", "state"]},
+    "state": {"type": ["string", "null"], "description": "Two-letter state code if scope=state, else null"},
+    "category": {
+      "type": "string",
+      "enum": [
+        "early_intervention",
+        "education_transition",
+        "special_education",
+        "therapy_funding",
+        "financial_assistance",
+        "long_term_services",
+        "advocacy_support",
+        "diagnostic_evaluation",
+        "directory",
+        "post_diagnosis_guide",
+        "crisis_respite",
+        "adult_transition"
+      ]
+    },
+    "summary": {"type": "string", "description": "1-3 sentence plain-language description"},
+    "eligibility": {"type": "string"},
+    "cost": {"type": "string"},
+    "how_to_apply": {"type": "string"},
+    "urgency_note": {"type": "string", "description": "Why timing matters, e.g. long waitlists"},
+    "contact": {"type": "string"},
+    "url": {"type": "string", "format": "uri"},
+    "source_name": {"type": "string", "description": "Publisher of the source, e.g. 'Texas HHSC'"},
+    "last_verified": {"type": "string", "format": "date"}
+  }
+}

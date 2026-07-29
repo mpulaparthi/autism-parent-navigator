@@ -1,0 +1,45 @@
+name: Validate data
+
+# Runs the data-quality gate on every push/PR that touches the dataset, so
+# contributions get automatic feedback before a human has to review them.
+# See scripts/validate_data.py for what's checked (required fields, unique
+# ids, url/date formatting).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "scripts/validate_data.py"
+  pull_request:
+    paths:
+      - "data/**"
+      - "scripts/validate_data.py"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate data files
+        run: python scripts/validate_data.py
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run test suite
+        run: python -m pytest tests/

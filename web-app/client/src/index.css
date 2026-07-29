@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Autism Parent Navigator — warm, calm, trustworthy palette.
+   Sage green primary (growth/support), warm cream surfaces,
+   terracotta/amber urgency accents. Chosen deliberately to feel
+   supportive rather than clinical — this tool serves parents
+   navigating a stressful process.
+   ============================================================ */
+
+/* LIGHT MODE */
+:root {
+  --button-outline: rgba(0, 0, 0, 0.08);
+  --badge-outline: rgba(0, 0, 0, 0.05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.07);
+  --background: 40 47% 96%;
+  --foreground: 53 12% 15%;
+  --border: 44 32% 84%;
+  --card: 0 0% 100%;
+  --card-foreground: 53 12% 15%;
+  --card-border: 42 34% 87%;
+  --sidebar: 44 43% 90%;
+  --sidebar-foreground: 53 12% 15%;
+  --sidebar-border: 44 32% 84%;
+  --sidebar-primary: 152 32% 36%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 138 28% 91%;
+  --sidebar-accent-foreground: 149 30% 17%;
+  --sidebar-ring: 152 32% 36%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 53 12% 15%;
+  --popover-border: 44 32% 84%;
+  --primary: 152 32% 36%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 42 42% 89%;
+  --secondary-foreground: 53 12% 15%;
+  --muted: 44 43% 90%;
+  --muted-foreground: 47 9% 39%;
+  --accent: 138 28% 91%;
+  --accent-foreground: 149 30% 17%;
+  --destructive: 8 52% 47%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 43 31% 80%;
+  --ring: 152 32% 36%;
+  /* Urgency scale, reused for chart tokens: critical / high / medium */
+  --chart-1: 8 52% 47%;
+  --chart-2: 30 62% 45%;
+  --chart-3: 152 32% 36%;
+  --chart-4: 152 20% 55%;
+  --chart-5: 44 20% 60%;
+  --font-sans: 'General Sans', 'Inter', sans-serif;
+  --font-serif: 'Georgia', serif;
+  --font-mono: 'Menlo', monospace;
+  --radius: 0.625rem;
+  --shadow-2xs: 0 1px 2px oklch(0.25 0.03 100 / 0.05);
+  --shadow-xs: 0 1px 2px oklch(0.25 0.03 100 / 0.06);
+  --shadow-sm: 0 1px 3px oklch(0.25 0.03 100 / 0.07), 0 1px 2px -1px oklch(0.25 0.03 100 / 0.06);
+  --shadow: 0 1px 3px oklch(0.25 0.03 100 / 0.07), 0 1px 2px -1px oklch(0.25 0.03 100 / 0.06);
+  --shadow-md: 0 4px 10px oklch(0.25 0.03 100 / 0.08), 0 2px 4px -1px oklch(0.25 0.03 100 / 0.06);
+  --shadow-lg: 0 10px 24px oklch(0.25 0.03 100 / 0.1), 0 4px 8px -2px oklch(0.25 0.03 100 / 0.06);
+  --shadow-xl: 0 18px 36px oklch(0.25 0.03 100 / 0.12);
+  --shadow-2xl: 0 24px 48px oklch(0.25 0.03 100 / 0.14);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(
+    from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(
+    from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(
+    from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(
+    from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(
+    from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(
+    from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(
+    from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Urgency badge tokens (semantic, not tied to destructive/primary directly) */
+  --urgency-critical: 8 52% 47%;
+  --urgency-critical-bg: 8 45% 94%;
+  --urgency-high: 30 62% 40%;
+  --urgency-high-bg: 35 55% 92%;
+  --urgency-medium: 152 32% 36%;
+  --urgency-medium-bg: 138 28% 91%;
+}
+
+.dark {
+  --button-outline: rgba(255, 255, 255, 0.09);
+  --badge-outline: rgba(255, 255, 255, 0.06);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255, 255, 255, 0.04);
+  --elevate-2: rgba(255, 255, 255, 0.08);
+  --background: 50 14% 8%;
+  --foreground: 47 35% 90%;
+  --border: 51 24% 16%;
+  --card: 47 16% 11%;
+  --card-foreground: 47 35% 90%;
+  --card-border: 49 25% 16%;
+  --sidebar: 47 20% 14%;
+  --sidebar-foreground: 47 35% 90%;
+  --sidebar-border: 49 25% 16%;
+  --sidebar-primary: 148 28% 56%;
+  --sidebar-primary-foreground: 47 16% 11%;
+  --sidebar-accent: 138 15% 17%;
+  --sidebar-accent-foreground: 142 30% 88%;
+  --sidebar-ring: 148 28% 56%;
+  --popover: 47 16% 11%;
+  --popover-foreground: 47 35% 90%;
+  --popover-border: 49 25% 16%;
+  --primary: 148 28% 56%;
+  --primary-foreground: 47 16% 11%;
+  --secondary: 44 15% 15%;
+  --secondary-foreground: 47 35% 90%;
+  --muted: 47 20% 14%;
+  --muted-foreground: 46 12% 60%;
+  --accent: 138 15% 17%;
+  --accent-foreground: 142 30% 88%;
+  --destructive: 9 61% 62%;
+  --destructive-foreground: 47 16% 11%;
+  --input: 45 16% 20%;
+  --ring: 148 28% 56%;
+  --chart-1: 9 61% 62%;
+  --chart-2: 35 55% 58%;
+  --chart-3: 148 28% 56%;
+  --chart-4: 148 18% 45%;
+  --chart-5: 46 12% 50%;
+  --shadow-2xs: 0 1px 2px oklch(0 0 0 / 0.2);
+  --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.24);
+  --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.3);
+  --shadow: 0 1px 3px oklch(0 0 0 / 0.3);
+  --shadow-md: 0 4px 10px oklch(0 0 0 / 0.34);
+  --shadow-lg: 0 10px 24px oklch(0 0 0 / 0.4);
+  --shadow-xl: 0 18px 36px oklch(0 0 0 / 0.45);
+  --shadow-2xl: 0 24px 48px oklch(0 0 0 / 0.5);
+
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(
+    from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(
+    from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(
+    from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(
+    from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(
+    from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(
+    from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(
+    from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  --urgency-critical: 9 61% 66%;
+  --urgency-critical-bg: 9 30% 18%;
+  --urgency-high: 35 55% 62%;
+  --urgency-high-bg: 35 30% 17%;
+  --urgency-medium: 148 28% 60%;
+  --urgency-medium-bg: 138 18% 16%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/**
+ * Elevation system for hover/active state contrast adjustment.
+ */
+@layer utilities {
+  input[type='search']::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  .no-default-hover-elevate {
+  }
+
+  .no-default-active-elevate {
+  }
+
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+}
+
+/* Urgency badge helper classes */
+.urgency-critical {
+  color: hsl(var(--urgency-critical));
+  background-color: hsl(var(--urgency-critical-bg));
+}
+.urgency-high {
+  color: hsl(var(--urgency-high));
+  background-color: hsl(var(--urgency-high-bg));
+}
+.urgency-medium {
+  color: hsl(var(--urgency-medium));
+  background-color: hsl(var(--urgency-medium-bg));
+}

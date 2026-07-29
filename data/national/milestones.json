@@ -1,0 +1,56 @@
+[
+  {
+    "id": "national_idea_part_c_to_b",
+    "title": "Start the transition from early intervention (Part C) to preschool special education (Part B)",
+    "scope": "national",
+    "state": null,
+    "applies_when": {
+      "age_months_min": 24,
+      "age_months_max": 36,
+      "diagnosis_status": "any"
+    },
+    "action": "Under federal IDEA law, your Early Intervention (Part C) program must plan the transition to your local school district's special education program (Part B) so an IEP can be ready by your child's 3rd birthday. Confirm this transition planning has started - do not wait for the school district to reach out first.",
+    "deadline_note": "Federal law requires an IEP to be developed and in place by the child's 3rd birthday if found eligible.",
+    "urgency": "critical",
+    "related_resource_ids": ["national_pti_network"],
+    "source_url": "https://sites.ed.gov/idea/parents-families/",
+    "source_name": "U.S. Department of Education, Office of Special Education Programs (IDEA)",
+    "last_verified": "2026-07-28"
+  },
+  {
+    "id": "national_apply_ssi",
+    "title": "Check eligibility and consider applying for SSI",
+    "scope": "national",
+    "state": null,
+    "applies_when": {
+      "age_months_min": 0,
+      "age_months_max": 216,
+      "diagnosis_status": "suspected_or_diagnosed"
+    },
+    "action": "If your household income and assets are within SSA limits, apply for Supplemental Security Income (SSI) for your child. There is no minimum age requirement, and processing plus appeals can take months, so applying early matters even if you are unsure you'll qualify.",
+    "deadline_note": "No fixed deadline, but earlier application means earlier potential benefits and time to appeal if denied.",
+    "urgency": "medium",
+    "related_resource_ids": ["national_ssi"],
+    "source_url": "https://www.ssa.gov/ssi/text-child-ussi.htm",
+    "source_name": "Social Security Administration",
+    "last_verified": "2026-07-28"
+  },
+  {
+    "id": "national_100_day_kit",
+    "title": "Read a structured post-diagnosis guide in your first weeks",
+    "scope": "national",
+    "state": null,
+    "applies_when": {
+      "age_months_min": 0,
+      "age_months_max": 48,
+      "diagnosis_status": "diagnosed"
+    },
+    "action": "In the first 100 days after diagnosis, it helps to work through a structured guide rather than unstructured web searching. The Autism Speaks 100 Day Kit is free and written specifically for this window.",
+    "deadline_note": "Most useful within the first 100 days after diagnosis, but valuable anytime.",
+    "urgency": "medium",
+    "related_resource_ids": ["national_autism_speaks_100_day_kit"],
+    "source_url": "https://act.autismspeaks.org/2022-walk/documents/Resources%20for%20Young%20Children_2321.pdf",
+    "source_name": "Autism Speaks",
+    "last_verified": "2026-07-28"
+  }
+]

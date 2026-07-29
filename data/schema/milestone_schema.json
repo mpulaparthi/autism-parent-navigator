@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Milestone",
+  "description": "A time-sensitive action item that should surface in a family's personalized roadmap based on child age, state, and diagnosis status.",
+  "type": "object",
+  "required": ["id", "title", "scope", "action", "urgency", "source_url", "source_name", "last_verified"],
+  "properties": {
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "scope": {"type": "string", "enum": ["national", "state"]},
+    "state": {"type": ["string", "null"]},
+    "applies_when": {
+      "type": "object",
+      "properties": {
+        "age_months_min": {"type": "integer"},
+        "age_months_max": {"type": "integer"},
+        "diagnosis_status": {
+          "type": "string",
+          "enum": ["any", "suspected_or_diagnosed", "diagnosed"]
+        }
+      }
+    },
+    "action": {"type": "string", "description": "Plain-language instruction of what to do"},
+    "deadline_note": {"type": "string"},
+    "urgency": {"type": "string", "enum": ["critical", "high", "medium"]},
+    "related_resource_ids": {"type": "array", "items": {"type": "string"}},
+    "source_url": {"type": "string", "format": "uri"},
+    "source_name": {"type": "string"},
+    "last_verified": {"type": "string", "format": "date"}
+  }
+}

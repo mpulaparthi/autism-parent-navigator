@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Web app (see web-app/.gitignore for the full list; duplicated here so a
+# top-level `git status` from the repo root doesn't get noisy if run before
+# `cd web-app`)
+web-app/node_modules/
+web-app/dist/
+web-app/.vite/
+web-app/data.db
+web-app/data.db-shm
+web-app/data.db-wal
+web-app/data.db-journal
+web-app/.env
+web-app/.env.*
+!web-app/.env.example
+*.log
